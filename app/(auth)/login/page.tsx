@@ -1,11 +1,26 @@
 import { Icons } from '@/components/icons';
+import { LoginForm } from '@/components/login-form';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const accessToken =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInVzZXJuYW1lIjoiSm9obiIsImlhdCI6MTc1NTE4Mjc3OSwiZXhwIjoxNzU1Nzg3NTc5fQ.ztO41pmcupQ815qn4bGZ57ubeyZNWnamWuD4z801FgQ';
+
+  const data = await fetch('http://localhost:3100/auth/profile', {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+
+  const response = await data.json();
+
+  console.log(response);
+
   return (
-    <div className="container flex h-screen w-screen flex-col items-center justify-center">
+    <div className="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
       <Link
         href="/"
         className={cn(
@@ -18,25 +33,10 @@ export default function LoginPage() {
           Back
         </>
       </Link>
-      <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
-        <div className="flex flex-col space-y-2 text-center">
-          <Icons.logo className="mx-auto h-6 w-6" />
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Welcome back
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Enter your email to sign in to your account
-          </p>
+      <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+        <div className="w-full max-w-sm">
+          <LoginForm />
         </div>
-        <div>UserAuthForm</div>
-        <p className="px-8 text-center text-sm text-muted-foreground">
-          <Link
-            href="/register"
-            className="hover:text-brand underline underline-offset-4"
-          >
-            Don&apos;t have an account? Sign up
-          </Link>
-        </p>
       </div>
     </div>
   );
